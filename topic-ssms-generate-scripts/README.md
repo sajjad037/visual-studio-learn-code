@@ -33,6 +33,11 @@ sqlcmd -S localhost,1433 -U sa -i run2-recommended.sql
 sqlcmd -S localhost,1433 -U sa -d BookShelf -i counts.sql   # expect 34 rows total
 ```
 
+Two environment notes before you run it:
+
+- **Passwords:** the commands omit the password flag on purpose (no password is ever committed here). `sqlcmd` will prompt; for scripted runs pass `-P <password>` or set `SQLCMDPASSWORD`, and for `mssql-scripter` set `MSSQL_SCRIPTER_PASSWORD`.
+- **File paths inside the checked-in files:** the two generated `.sql` files are the engine's real output from the recording environment (SQL Server on Linux), so their `CREATE DATABASE` carries Linux paths (`FILENAME = N'/var/opt/mssql/data/BookShelf.mdf'`). On a Windows instance, running the checked-in file directly fails with a file-path error (Msg 5105). Either edit the two `FILENAME` paths to a folder your instance can write to, or — cleaner — generate your own file in Step 3 and restore that one; the lesson is identical.
+
 ## The six options that decide your file
 
 Each is a checkbox on the wizard's **Advanced** page, and a switch on the engine:
