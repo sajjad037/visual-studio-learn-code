@@ -86,4 +86,6 @@ One run of the built-in question makes 3–4 model calls (roughly 1,000–1,500 
 
 ## Errors you may hit
 
+- **A 404 naming the model (`gemini-…` "is no longer available to new users")** — Google retires model names for new API keys first: the model can be listed in the docs and still refuse a fresh key. `gemini-2.5-flash`, the model this tutorial pins, returned exactly that error to newly created keys in October 2026. Fix: open Google's models page, take the current Flash model it names, and update the `model="gemini-2.5-flash"` argument in the `generate_content` call in `first_agent.py`.
+
 The post's **"Errors you may hit"** section covers the common ones — `KeyError: 'GEMINI_API_KEY'`, invented tool names, malformed arguments, 429 rate limits, and transient 503s — with the fix for each: https://www.visualstudiolearn.com/2026/10/build-your-first-ai-agent-in-python.html
