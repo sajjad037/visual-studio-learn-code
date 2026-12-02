@@ -1,0 +1,85 @@
+Script started on 2026-12-01 22:17:31+00:00 [COMMAND="bash test/session.sh" <not executed on terminal>]
+GOOGLE_API_KEY: set (via connector surrogate, value not shown)
+FINANCIAL_DATASETS_API_KEY: NOT SET
+
+=== $ aihf --help ===
+usage: aihf [-h] [--model MODEL] {backtest,paper} ...
+
+Run the AI hedge fund. No arguments: launch the interactive app. `backtest` replays a mandate over history;
+`paper` deploys and advances a paper fund.
+
+positional arguments:
+  {backtest,paper}
+    backtest        replay a mandate over history
+    paper           deploy and advance a paper fund
+
+options:
+  -h, --help        show this help message and exit
+  --model MODEL     LLM the investor agents reason with, e.g. claude-opus-5-5 (default: HEDGE_FUND_LLM_MODEL
+                    env, else the built-in default); quant models ignore it
+
+=== $ aihf backtest --help ===
+usage: aihf backtest [-h] --universe UNIVERSE [--start START] [--end END] [--out OUT] mandate
+
+Replay a mandate over history: every benchmark session from --start to --end, decisions at a rebalance
+session's close executed at the next close. Full result JSON on stdout, a copy in research/.
+
+positional arguments:
+  mandate              path to a mandate YAML, e.g. ~/.hedge-fund/mandates/example.yaml
+
+options:
+  -h, --help           show this help message and exit
+  --universe UNIVERSE  tickers to trade, comma or space separated, e.g. AAPL,MSFT,NVDA
+  --start START        first session YYYY-MM-DD (default: 260 days before --end)
+  --end END            last session YYYY-MM-DD (default: the latest completed session)
+  --out OUT            also write the result JSON to this file
+
+=== the team sheet: hedge_fund/signals/__init__.py (registry) ===
+ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
+    # Quant models
+    "pead": PEADModel,
+    # LLM investor agents
+    "buffett": BuffettAgent,
+    "munger": MungerAgent,
+    "graham": GrahamAgent,
+    "lynch": LynchAgent,
+    "druckenmiller": DruckenmillerAgent,
+}
+
+=== where every run starts: hedge_fund/run.py ===
+
+    meter = CallMeter()
+    with FDClient(meter=meter) as raw:
+        fd = CachedDataClient(raw)
+        with console.status(
+
+=== THE RUN ATTEMPT ===
+$ aihf --model gemini-2.5-flash backtest example.yaml --universe AAPL,MSFT,NVDA --start 2026-11-03 --end 2026-11-28
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/bin/aihf", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/run.py", line 111, in main
+    _backtest(args, parser, console)
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/run.py", line 224, in _backtest
+    fund = Fund(spec, blind=True)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/fund/spec.py", line 381, in __init__
+    staff.append(cls(**params))
+                 ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/signals/llm_agent.py", line 56, in __init__
+    self._llm = llm if llm is not None else make_llm()
+                                            ^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/llm/client.py", line 249, in make_llm
+    api_key = _require_key(provider)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/llm/client.py", line 327, in _require_key
+    raise ValueError(
+ValueError: ANTHROPIC_API_KEY not found. Set it in your .env to use Anthropic models.
+BACKTEST_EXIT=1 ELAPSED=11s
+
+=== the same wall, one level down (data client, no key) ===
+FDClientError: GET /prices/snapshot/ returned 402: {"error": "Payment required", "message": "Send an X-API-KEY header, or pay per call with x402 using the terms in the PAYMENT-REQUIRED header."}
+=== session end ===
+
+Script done on 2026-12-01 22:18:21+00:00 [COMMAND_EXIT_CODE="0"]

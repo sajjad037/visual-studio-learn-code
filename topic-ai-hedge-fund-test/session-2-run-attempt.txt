@@ -1,0 +1,52 @@
+Script started on 2026-12-01 22:18:50+00:00 [COMMAND="bash test/session2.sh" <not executed on terminal>]
+GOOGLE_API_KEY: set (connector surrogate, value not shown)
+=== Google models the v2.7.2 registry knows (hedge_fund/llm/api_models.json) ===
+  claude-opus-5-5 -> Anthropic
+  claude-fable-5-2 -> Anthropic
+  gpt-6-sol -> OpenAI
+  gpt-6-astra -> OpenAI
+  jev-1.13.0 -> TypeSafe
+  grok-4.7 -> xAI
+  deepseek-flash -> DeepSeek
+  kimi-k3 -> Kimi
+  gemini-3.8-flash -> Google
+
+=== THE RUN ATTEMPT, with the registry's Google model ===
+$ aihf --model gemini-3.8-flash backtest example.yaml --universe AAPL,MSFT,NVDA --start 2026-11-03 --end 2026-11-28
+⠋ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠙ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠸ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠼ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠦ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠧ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠇ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠏ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠋ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠙ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠸ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…⠸ example-fund: backtesting 2026-11-03 → 2026-11-28 (weekly rebalance vs SPY) over AAPL, MSFT, NVDA…
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/bin/aihf", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/run.py", line 111, in main
+    _backtest(args, parser, console)
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/run.py", line 235, in _backtest
+    result = backtest_fund(fund, start, end, fd, universe)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/backtesting/fund.py", line 137, in backtest_fund
+    closes = session_closes(data_client, spec.benchmark, start, end)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/sessions.py", line 27, in session_closes
+    bars = data.get_prices(benchmark, start, end)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/cached.py", line 68, in get_prices
+    return self._cached_list(
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/cached.py", line 200, in _cached_list
+    result = fetch()
+             ^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/cached.py", line 72, in <lambda>
+    lambda: self._client.get_prices(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/client.py", line 154, in get_prices
+    data = self._get("/prices/", {
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/client.py", line 358, in _get
+    resp = self._request("GET", path, params=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/visual-studio-learn-blog-revival/hidden_files/topic-ai-hedge-fund-production/test/venv/lib/python3.12/site-packages/hedge_fund/data/client.py", line 425, in _request
+    raise FDClientError(message, status_code=resp.status_code, path=path)
+hedge_fund.data.client.FDClientError: GET /prices/ returned 402: {"error": "Payment required", "message": "Send an X-API-KEY header, or pay per call with x402 using the terms in the PAYMENT-REQUIRED header."}
+BACKTEST_EXIT=1 ELAPSED=40s
+
+Script done on 2026-12-01 22:19:31+00:00 [COMMAND_EXIT_CODE="0"]
